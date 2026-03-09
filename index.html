@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Censo EPS - Formulario</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>Censo EPS</h1>
+      <p>Complete el formulario con informacion veridica. Los campos con * son obligatorios.</p>
+    </header>
+
+    <form id="epsCensoForm" novalidate>
+      <fieldset id="sec-datos-personales">
+        <legend>Seccion 1: Datos personales</legend>
+
+        <div class="form-group" data-question="1">
+          <label for="tipoDocumento">1. Tipo de documento *</label>
+          <select id="tipoDocumento" name="tipoDocumento" required>
+            <option value="">Seleccione una opcion</option>
+            <option value="CC">Cedula de ciudadania</option>
+            <option value="TI">Tarjeta de identidad</option>
+            <option value="CE">Cedula de extranjeria</option>
+            <option value="PA">Pasaporte</option>
+          </select>
+          <small class="error-message" id="error-tipoDocumento" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="2">
+          <label for="numeroDocumento">2. Numero de documento *</label>
+          <input id="numeroDocumento" name="numeroDocumento" type="text" required pattern="^\d{6,12}$" maxlength="12" inputmode="numeric">
+          <small class="error-message" id="error-numeroDocumento" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="3">
+          <label for="primerNombre">3. Primer nombre *</label>
+          <input id="primerNombre" name="primerNombre" type="text" required pattern="^[A-Za-z ]{2,40}$" maxlength="40">
+          <small class="error-message" id="error-primerNombre" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="4">
+          <label for="segundoNombre">4. Segundo nombre</label>
+          <input id="segundoNombre" name="segundoNombre" type="text" pattern="^[A-Za-z ]{2,40}$" maxlength="40">
+          <small class="error-message" id="error-segundoNombre" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="5">
+          <label for="primerApellido">5. Primer apellido *</label>
+          <input id="primerApellido" name="primerApellido" type="text" required pattern="^[A-Za-z ]{2,40}$" maxlength="40">
+          <small class="error-message" id="error-primerApellido" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="6">
+          <label for="segundoApellido">6. Segundo apellido</label>
+          <input id="segundoApellido" name="segundoApellido" type="text" pattern="^[A-Za-z ]{2,40}$" maxlength="40">
+          <small class="error-message" id="error-segundoApellido" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="7">
+          <label for="fechaNacimiento">7. Fecha de nacimiento *</label>
+          <input id="fechaNacimiento" name="fechaNacimiento" type="date" required>
+          <small class="error-message" id="error-fechaNacimiento" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="8">
+          <span class="label">8. Sexo biologico *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="sexoBiologico" value="F" required> Femenino</label>
+            <label><input type="radio" name="sexoBiologico" value="M"> Masculino</label>
+            <label><input type="radio" name="sexoBiologico" value="I"> Intersexual</label>
+          </div>
+          <small class="error-message" id="error-sexoBiologico" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="9">
+          <label for="identidadGenero">9. Identidad de genero</label>
+          <select id="identidadGenero" name="identidadGenero">
+            <option value="">Seleccione una opcion</option>
+            <option value="Mujer">Mujer</option>
+            <option value="Hombre">Hombre</option>
+            <option value="NoBinario">No binario</option>
+            <option value="Otro">Otro</option>
+            <option value="PrefieroNoResponder">Prefiero no responder</option>
+          </select>
+          <small class="error-message" id="error-identidadGenero" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="10">
+          <label for="orientacionSexual">10. Orientacion sexual</label>
+          <select id="orientacionSexual" name="orientacionSexual">
+            <option value="">Seleccione una opcion</option>
+            <option value="Heterosexual">Heterosexual</option>
+            <option value="Homosexual">Homosexual</option>
+            <option value="Bisexual">Bisexual</option>
+            <option value="Otro">Otro</option>
+            <option value="PrefieroNoResponder">Prefiero no responder</option>
+          </select>
+          <small class="error-message" id="error-orientacionSexual" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="11">
+          <label for="estadoCivil">11. Estado civil *</label>
+          <select id="estadoCivil" name="estadoCivil" required>
+            <option value="">Seleccione una opcion</option>
+            <option value="Soltero">Soltero(a)</option>
+            <option value="Casado">Casado(a)</option>
+            <option value="UnionLibre">Union libre</option>
+            <option value="Separado">Separado(a)</option>
+            <option value="Viudo">Viudo(a)</option>
+          </select>
+          <small class="error-message" id="error-estadoCivil" aria-live="polite"></small>
+        </div>
+      </fieldset>
+
+      <fieldset id="sec-residencia-contacto">
+        <legend>Seccion 2: Residencia y contacto</legend>
+
+        <div class="form-group" data-question="12">
+          <label for="celularPrincipal">12. Celular principal *</label>
+          <input id="celularPrincipal" name="celularPrincipal" type="tel" required pattern="^3\d{9}$" maxlength="10" inputmode="numeric">
+          <small class="error-message" id="error-celularPrincipal" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="13">
+          <label for="telefonoAlterno">13. Telefono alterno</label>
+          <input id="telefonoAlterno" name="telefonoAlterno" type="tel" pattern="^\d{7,10}$" maxlength="10" inputmode="numeric">
+          <small class="error-message" id="error-telefonoAlterno" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="14">
+          <label for="correo">14. Correo electronico *</label>
+          <input id="correo" name="correo" type="email" required pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$" maxlength="100">
+          <small class="error-message" id="error-correo" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="15">
+          <label for="departamento">15. Departamento de residencia *</label>
+          <input id="departamento" name="departamento" type="text" required minlength="2" maxlength="60">
+          <small class="error-message" id="error-departamento" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="16">
+          <label for="municipio">16. Municipio de residencia *</label>
+          <input id="municipio" name="municipio" type="text" required minlength="2" maxlength="60">
+          <small class="error-message" id="error-municipio" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="17">
+          <label for="direccion">17. Direccion de residencia *</label>
+          <input id="direccion" name="direccion" type="text" required minlength="5" maxlength="120">
+          <small class="error-message" id="error-direccion" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="18">
+          <span class="label">18. Zona de residencia *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="zonaResidencia" value="Urbana" required> Urbana</label>
+            <label><input type="radio" name="zonaResidencia" value="Rural"> Rural</label>
+          </div>
+          <small class="error-message" id="error-zonaResidencia" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="19">
+          <label for="estrato">19. Estrato socioeconomico *</label>
+          <select id="estrato" name="estrato" required>
+            <option value="">Seleccione una opcion</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="NA">No aplica</option>
+          </select>
+          <small class="error-message" id="error-estrato" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="20">
+          <label for="nivelEducativo">20. Nivel educativo *</label>
+          <select id="nivelEducativo" name="nivelEducativo" required>
+            <option value="">Seleccione una opcion</option>
+            <option value="Ninguno">Ninguno</option>
+            <option value="Primaria">Primaria</option>
+            <option value="Secundaria">Secundaria</option>
+            <option value="Tecnico">Tecnico</option>
+            <option value="Tecnologo">Tecnologo</option>
+            <option value="Universitario">Universitario</option>
+            <option value="Posgrado">Posgrado</option>
+          </select>
+          <small class="error-message" id="error-nivelEducativo" aria-live="polite"></small>
+        </div>
+      </fieldset>
+
+      <fieldset id="sec-afiliacion-eps">
+        <legend>Seccion 3: Afiliacion EPS</legend>
+
+        <div class="form-group" data-question="21">
+          <span class="label">21. Regimen de afiliacion *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="regimen" value="Contributivo" required> Contributivo</label>
+            <label><input type="radio" name="regimen" value="Subsidiado"> Subsidiado</label>
+            <label><input type="radio" name="regimen" value="Especial"> Especial</label>
+          </div>
+          <small class="error-message" id="error-regimen" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="22">
+          <label for="epsActual">22. EPS actual *</label>
+          <input id="epsActual" name="epsActual" type="text" required minlength="2" maxlength="80">
+          <small class="error-message" id="error-epsActual" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="23">
+          <label for="antiguedadEps">23. Antiguedad en la EPS (anios) *</label>
+          <input id="antiguedadEps" name="antiguedadEps" type="number" required min="0" max="80" step="1">
+          <small class="error-message" id="error-antiguedadEps" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="24">
+          <label for="ipsPrimaria">24. IPS primaria asignada</label>
+          <input id="ipsPrimaria" name="ipsPrimaria" type="text" minlength="2" maxlength="100">
+          <small class="error-message" id="error-ipsPrimaria" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="25">
+          <span class="label">25. Tiene portabilidad activa? *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="portabilidad" value="Si" required> Si</label>
+            <label><input type="radio" name="portabilidad" value="No"> No</label>
+          </div>
+          <small class="error-message" id="error-portabilidad" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="26">
+          <span class="label">26. Tiene beneficiarios a cargo? *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="beneficiariosCargo" value="Si" required> Si</label>
+            <label><input type="radio" name="beneficiariosCargo" value="No"> No</label>
+          </div>
+          <small class="error-message" id="error-beneficiariosCargo" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" id="grupo-numBeneficiarios" data-question="27" hidden>
+          <label for="numBeneficiarios">27. Numero de beneficiarios *</label>
+          <input id="numBeneficiarios" name="numBeneficiarios" type="number" min="1" max="20" step="1">
+          <small class="error-message" id="error-numBeneficiarios" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="28">
+          <span class="label">28. Ha cambiado de EPS en los ultimos 2 anios? *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="cambioEps" value="Si" required> Si</label>
+            <label><input type="radio" name="cambioEps" value="No"> No</label>
+          </div>
+          <small class="error-message" id="error-cambioEps" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" id="grupo-motivoCambio" data-question="29" hidden>
+          <label for="motivoCambio">29. Motivo principal del cambio *</label>
+          <textarea id="motivoCambio" name="motivoCambio" rows="3" minlength="10" maxlength="300"></textarea>
+          <small class="error-message" id="error-motivoCambio" aria-live="polite"></small>
+        </div>
+      </fieldset>
+
+      <fieldset id="sec-salud-habitos">
+        <legend>Seccion 4: Salud y habitos</legend>
+
+        <div class="form-group" data-question="30">
+          <span class="label">30. Tiene diagnostico cronico? *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="diagnosticoCronico" value="Si" required> Si</label>
+            <label><input type="radio" name="diagnosticoCronico" value="No"> No</label>
+          </div>
+          <small class="error-message" id="error-diagnosticoCronico" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" id="grupo-diagnosticoPrincipal" data-question="31" hidden>
+          <label for="diagnosticoPrincipal">31. Diagnostico principal *</label>
+          <input id="diagnosticoPrincipal" name="diagnosticoPrincipal" type="text" minlength="3" maxlength="120">
+          <small class="error-message" id="error-diagnosticoPrincipal" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="32">
+          <span class="label">32. Esta en tratamiento farmacologico actual? *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="tratamientoFarmaco" value="Si" required> Si</label>
+            <label><input type="radio" name="tratamientoFarmaco" value="No"> No</label>
+          </div>
+          <small class="error-message" id="error-tratamientoFarmaco" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="33">
+          <span class="label">33. Presenta discapacidad? *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="discapacidad" value="Si" required> Si</label>
+            <label><input type="radio" name="discapacidad" value="No"> No</label>
+          </div>
+          <small class="error-message" id="error-discapacidad" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" id="grupo-tipoDiscapacidad" data-question="34" hidden>
+          <label for="tipoDiscapacidad">34. Tipo de discapacidad *</label>
+          <select id="tipoDiscapacidad" name="tipoDiscapacidad">
+            <option value="">Seleccione una opcion</option>
+            <option value="Fisica">Fisica</option>
+            <option value="Visual">Visual</option>
+            <option value="Auditiva">Auditiva</option>
+            <option value="Cognitiva">Cognitiva</option>
+            <option value="Psicosocial">Psicosocial</option>
+            <option value="Multiple">Multiple</option>
+          </select>
+          <small class="error-message" id="error-tipoDiscapacidad" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="35">
+          <span class="label">35. Esta gestante actualmente?</span>
+          <div class="inline-options">
+            <label><input type="radio" name="gestante" value="Si"> Si</label>
+            <label><input type="radio" name="gestante" value="No"> No</label>
+            <label><input type="radio" name="gestante" value="NoAplica"> No aplica</label>
+          </div>
+          <small class="error-message" id="error-gestante" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" id="grupo-semanasGestacion" data-question="36" hidden>
+          <label for="semanasGestacion">36. Semanas de gestacion *</label>
+          <input id="semanasGestacion" name="semanasGestacion" type="number" min="1" max="42" step="1">
+          <small class="error-message" id="error-semanasGestacion" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="37">
+          <span class="label">37. Tiene esquema de vacunacion al dia? *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="vacunacionDia" value="Si" required> Si</label>
+            <label><input type="radio" name="vacunacionDia" value="No"> No</label>
+            <label><input type="radio" name="vacunacionDia" value="NoSabe"> No sabe</label>
+          </div>
+          <small class="error-message" id="error-vacunacionDia" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="38">
+          <span class="label">38. Fuma actualmente? *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="fuma" value="Si" required> Si</label>
+            <label><input type="radio" name="fuma" value="No"> No</label>
+          </div>
+          <small class="error-message" id="error-fuma" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="39">
+          <span class="label">39. Consume alcohol al menos 1 vez por semana? *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="alcoholSemanal" value="Si" required> Si</label>
+            <label><input type="radio" name="alcoholSemanal" value="No"> No</label>
+          </div>
+          <small class="error-message" id="error-alcoholSemanal" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="40">
+          <span class="label">40. Realiza actividad fisica semanal? *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="actividadFisica" value="Si" required> Si</label>
+            <label><input type="radio" name="actividadFisica" value="No"> No</label>
+          </div>
+          <small class="error-message" id="error-actividadFisica" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" id="grupo-frecuenciaActividad" data-question="41" hidden>
+          <label for="frecuenciaActividad">41. Frecuencia de actividad fisica *</label>
+          <select id="frecuenciaActividad" name="frecuenciaActividad">
+            <option value="">Seleccione una opcion</option>
+            <option value="1a2">1 a 2 dias por semana</option>
+            <option value="3a4">3 a 4 dias por semana</option>
+            <option value="5omas">5 o mas dias por semana</option>
+          </select>
+          <small class="error-message" id="error-frecuenciaActividad" aria-live="polite"></small>
+        </div>
+      </fieldset>
+
+      <fieldset id="sec-servicio-satisfaccion">
+        <legend>Seccion 5: Servicio y satisfaccion</legend>
+
+        <div class="form-group" data-question="42">
+          <span class="label">42. Solicito cita medica en el ultimo anio? *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="solicitoCita" value="Si" required> Si</label>
+            <label><input type="radio" name="solicitoCita" value="No"> No</label>
+          </div>
+          <small class="error-message" id="error-solicitoCita" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" id="grupo-tiempoCita" data-question="43" hidden>
+          <label for="tiempoCita">43. Tiempo promedio de asignacion de cita *</label>
+          <select id="tiempoCita" name="tiempoCita">
+            <option value="">Seleccione una opcion</option>
+            <option value="menor3">Menos de 3 dias</option>
+            <option value="3a7">Entre 3 y 7 dias</option>
+            <option value="8a15">Entre 8 y 15 dias</option>
+            <option value="mas15">Mas de 15 dias</option>
+          </select>
+          <small class="error-message" id="error-tiempoCita" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="44">
+          <span class="label">44. Le negaron algun servicio? *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="servicioNegado" value="Si" required> Si</label>
+            <label><input type="radio" name="servicioNegado" value="No"> No</label>
+          </div>
+          <small class="error-message" id="error-servicioNegado" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" id="grupo-servicioNegado" data-question="45" hidden>
+          <label for="detalleServicioNegado">45. Servicio negado *</label>
+          <input id="detalleServicioNegado" name="detalleServicioNegado" type="text" minlength="3" maxlength="120">
+          <small class="error-message" id="error-detalleServicioNegado" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="46">
+          <span class="label">46. Presento PQR en los ultimos 12 meses? *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="presentoPqr" value="Si" required> Si</label>
+            <label><input type="radio" name="presentoPqr" value="No"> No</label>
+          </div>
+          <small class="error-message" id="error-presentoPqr" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" id="grupo-estadoPqr" data-question="47" hidden>
+          <label for="estadoPqr">47. Estado de la PQR *</label>
+          <select id="estadoPqr" name="estadoPqr">
+            <option value="">Seleccione una opcion</option>
+            <option value="Resuelta">Resuelta</option>
+            <option value="EnTramite">En tramite</option>
+            <option value="SinRespuesta">Sin respuesta</option>
+          </select>
+          <small class="error-message" id="error-estadoPqr" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="48">
+          <label for="calificacion">48. Calificacion global del servicio EPS (1 a 5) *</label>
+          <input id="calificacion" name="calificacion" type="number" required min="1" max="5" step="1">
+          <small class="error-message" id="error-calificacion" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="49">
+          <span class="label">49. Recomendaria su EPS? *</span>
+          <div class="inline-options">
+            <label><input type="radio" name="recomiendaEps" value="Si" required> Si</label>
+            <label><input type="radio" name="recomiendaEps" value="No"> No</label>
+          </div>
+          <small class="error-message" id="error-recomiendaEps" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group" data-question="50">
+          <label for="observaciones">50. Observaciones finales</label>
+          <textarea id="observaciones" name="observaciones" rows="4" maxlength="500"></textarea>
+          <small class="error-message" id="error-observaciones" aria-live="polite"></small>
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" id="btnEnviar" disabled>Enviar</button>
+      </div>
+
+      <p id="formSuccessMessage" class="success-message" hidden></p>
+    </form>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
